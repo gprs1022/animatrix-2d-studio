@@ -1,0 +1,24 @@
+{
+  "mode": "preview",
+  "project": {
+    "characters": {
+      "tara": {
+        "voice": "Microsoft Zira Desktop",
+        "sprite": "tara.png",
+        "mouth": [
+          0.5,
+          0.48
+        ]
+      }
+    },
+    "scenes": [
+      {
+        "title": "First light",
+        "speaker": "tara",
+        "seconds": 5,
+        "sky": "#63567D",
+        "text": "Look, the sun is waking up!"
+      }
+    ]
+  }
+}

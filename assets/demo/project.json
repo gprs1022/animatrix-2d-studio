@@ -1,0 +1,47 @@
+{
+  "characters": {
+    "tara": {
+      "voice": "Microsoft Zira Desktop",
+      "sprite": "tara.png",
+      "mouth": [
+        0.5,
+        0.48
+      ]
+    },
+    "bolt": {
+      "voice": "Microsoft David Desktop",
+      "sprite": "bolt.png",
+      "mouth": [
+        0.5,
+        0.48
+      ]
+    },
+    "narrator": {
+      "voice": "Microsoft Hazel Desktop"
+    }
+  },
+  "scenes": [
+    {
+      "title": "The missing sunrise",
+      "speaker": "narrator",
+      "puppet": "tara",
+      "seconds": 10,
+      "sky": "#63567D",
+      "text": "Subah hone wali thi. But at the little hill station, the sunrise bell stayed quiet."
+    },
+    {
+      "title": "A clue in the clouds",
+      "speaker": "tara",
+      "seconds": 10,
+      "sky": "#996B85",
+      "text": "Bolt, dekho! That golden dot is the bell. A cloud has caught its ribbon."
+    },
+    {
+      "title": "Morning, at last",
+      "speaker": "bolt",
+      "seconds": 10,
+      "sky": "#B47964",
+      "text": "Mil gaya! One little tug, and the whole valley wakes up. Good morning, Tara!"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animatrix 2D Studio"
+  short_description: "Render local cutout stories with voices and subtitles"
+  default_prompt: "Use $animatrix-2d-studio to animate my story locally."
