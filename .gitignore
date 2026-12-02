@@ -5,3 +5,8 @@ renders/
 output/
 
 .voice-runtime/
+
+# Per-production data belongs in the external project workspace.
+/stories/
+/projects/
+/duration-test/
