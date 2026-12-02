@@ -18,3 +18,7 @@ Times are seconds. Shots contain start, camera scale, horizontal and vertical of
 ## Model-neutral host integration
 
 For hosts that call local tools, expose scripts/agent.py as a fixed process and pass UTF-8 JSON on stdin. See examples/request.json and README.md for the request and response contract, asset root and Windows setup. A chat-only model can produce the same JSON for a local operator. Keep downloads and cloud processing subject to user approval.
+
+## Hindi voice casting
+
+Open Choose Hindi Voices.cmd for grouped auditions, or run studio.py voices for IDs. Use a Hindi preset ID in a character voice or premium scene cast. Write spoken Hindi in Devanagari. Offer three male (hi:veer, hi:aman, hi:kabir), three female (hi:meera, hi:asha, hi:diya), and three synthetic child-character styles (hi:golu, hi:pihu, hi:chiku). All synthesize locally with eSpeak NG. For a softer deep narration audition Veer and Aman. These lightweight voices sound synthetic. Keep the existing Windows voice name when a project specifies one.

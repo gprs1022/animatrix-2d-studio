@@ -26,6 +26,10 @@ def encode(args, **kwargs):
 
 def dialogue(folder, actor, text):
     job = {"voice": actor["voice"], "text": text}
+    if actor["voice"].startswith("hi:"):
+        from hindi_voices import PRESETS
+        job["preset"] = PRESETS[actor["voice"]]
+        job["engine"] = "espeakng-loader-0.2.4-v1"
     key = hashlib.sha256(json.dumps(job).encode()).hexdigest()[:24]
     wav = folder / (key + ".wav")
     if not wav.exists():
@@ -33,7 +37,14 @@ def dialogue(folder, actor, text):
             path = Path(tmp) / "job.json"
             dest = path.with_suffix(".wav")
             path.write_text(json.dumps(dict(job, wav=str(dest))), encoding="utf-8")
-            subprocess.run([*SPEECH, str(path)], check=True)
+            if "preset" in job:
+                from hindi_voices import samples
+                pcm = samples(job["voice"],text)
+                with wave.open(str(dest),"wb") as f:
+                    f.setparams((1,2,RATE,0,"NONE","not compressed"))
+                    f.writeframes(pcm.tobytes())
+            else:
+                subprocess.run([*SPEECH, str(path)], check=True)
             dest.replace(wav)
     with wave.open(str(wav)) as reader:
         if reader.getparams()[:3] != (1, 2, RATE):
@@ -160,6 +171,11 @@ if __name__ == "__main__":
     p.add_argument("--out",type=Path,default=Path("renders"))
     args=p.parse_args()
     if args.mode=="voices":
+        import sys
+        sys.stdout.reconfigure(encoding="utf-8")
+        from hindi_voices import PRESETS
+        for key,(label,group,*_) in PRESETS.items():
+            print(f"{group} | {label} | {key}")
         subprocess.run(SPEECH,check=True)
     elif args.project:
         render(args.project.resolve(),args.out.resolve(),args.mode=="preview")

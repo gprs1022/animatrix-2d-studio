@@ -33,3 +33,7 @@ See SKILL.md for the standalone two-character renderer, shot timeline, acting ke
 ## License and scope
 
 The MIT license covers the original project source, documentation and included character artwork. Python packages, FFmpeg builds, system fonts, installed speech voices and user-supplied media retain their respective terms. The source package contains no voice models, FFmpeg binaries or rendered voice recordings. Check the applicable voice and asset terms for your intended publication. CPU-only rendering has been tested on a Windows system with approximately 16 GB of installed memory. Actual 8 GB hardware acceptance is pending.
+
+## Hindi voice selection
+
+Open **Choose Hindi Voices.cmd** on Windows to audition nine offline Hindi character presets in three groups. Enter a Devanagari line, listen, open an editable project, select the character and save the assignment. Render that project with the existing preview or final command. The chooser supports standard project files, model-neutral requests and premium scene cast files. An existing project environment needs the additional espeakng-loader dependency in requirements.txt. These are formant-synthesized character styles. Child roles use synthetic pitch and timbre settings. Narration quality is best judged by audition.
