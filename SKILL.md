@@ -22,3 +22,9 @@ For hosts that call local tools, expose scripts/agent.py as a fixed process and 
 ## Hindi voice casting
 
 Open Choose Hindi Voices.cmd for grouped auditions, or run studio.py voices for IDs. Use a Hindi preset ID in a character voice or premium scene cast. Write spoken Hindi in Devanagari. Offer three male (hi:veer, hi:aman, hi:kabir), three female (hi:meera, hi:asha, hi:diya), and three synthetic child-character styles (hi:golu, hi:pihu, hi:chiku). All synthesize locally with eSpeak NG. For a softer deep narration audition Veer and Aman. These lightweight voices sound synthetic. Keep the existing Windows voice name when a project specifies one.
+
+## Neural Hindi casting
+
+The voice picker lists Rohan and Pratham under पुरुष and Priyamvada under महिला. Their independent local Piper models take precedence in the picker. Earlier formant presets keep their original IDs and appear in explicitly synthetic groups, including child-character styles. Set a character voice or premium cast entry to `piper:rohan`, `piper:pratham` or `piper:priyamvada`. Preview and render synthesize the actual project dialogue locally.
+
+For a new installation, install `piper-tts==1.8.0` in the renderer environment. With download approval, run `python scripts/neural_voices.py install piper:rohan piper:pratham piper:priyamvada` (about 190 MB of weights, plus the runtime). Pass individual IDs to install fewer voices. The installer pins a repository revision, checks the model SHA-256, and saves upstream model cards alongside weights. The source archive excludes weights. Pratham and Priyamvada cards list CC BY-NC-SA for training data. Rohan's cites the IIT Madras IndicTTS dataset license. Commercial publication rights have not been verified. See the [upstream Hindi voice cards](https://huggingface.co/rhasspy/piper-voices/tree/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/hi/hi_IN).

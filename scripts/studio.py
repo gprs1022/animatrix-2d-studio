@@ -30,6 +30,10 @@ def dialogue(folder, actor, text):
         from hindi_voices import PRESETS
         job["preset"] = PRESETS[actor["voice"]]
         job["engine"] = "espeakng-loader-0.2.4-v1"
+    elif actor["voice"].startswith("piper:"):
+        from neural_voices import MODELS, REVISION
+        job["model"] = MODELS[actor["voice"]][2]
+        job["engine"] = "piper-1.8.0-" + REVISION
     key = hashlib.sha256(json.dumps(job).encode()).hexdigest()[:24]
     wav = folder / (key + ".wav")
     if not wav.exists():
@@ -37,9 +41,12 @@ def dialogue(folder, actor, text):
             path = Path(tmp) / "job.json"
             dest = path.with_suffix(".wav")
             path.write_text(json.dumps(dict(job, wav=str(dest))), encoding="utf-8")
-            if "preset" in job:
-                from hindi_voices import samples
-                pcm = samples(job["voice"],text)
+            if "preset" in job or "model" in job:
+                if "model" in job:
+                    from neural_voices import synthesize as speak
+                else:
+                    from hindi_voices import samples as speak
+                pcm = speak(job["voice"],text)
                 with wave.open(str(dest),"wb") as f:
                     f.setparams((1,2,RATE,0,"NONE","not compressed"))
                     f.writeframes(pcm.tobytes())
@@ -174,7 +181,8 @@ if __name__ == "__main__":
         import sys
         sys.stdout.reconfigure(encoding="utf-8")
         from hindi_voices import PRESETS
-        for key,(label,group,*_) in PRESETS.items():
+        from neural_voices import MODELS
+        for key,(label,group,*_) in (MODELS | PRESETS).items():
             print(f"{group} | {label} | {key}")
         subprocess.run(SPEECH,check=True)
     elif args.project:

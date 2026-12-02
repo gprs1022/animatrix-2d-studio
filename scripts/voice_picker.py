@@ -7,11 +7,17 @@ from tkinter import filedialog, messagebox, ttk
 import wave
 import winsound
 
+from neural_voices import MODELS, model_path, synthesize
+
 from hindi_voices import PRESETS, SAMPLE, samples
 
 
+OPTIONS = {k:(v[0]+" · न्यूरल",v[1]) for k,v in MODELS.items()}
+OPTIONS.update({k:(v[0],v[1]+" · सिंथेटिक शैली") for k,v in PRESETS.items()})
+
+
 def assignment(project, character, voice):
-    if voice not in PRESETS:
+    if voice not in OPTIONS:
         raise ValueError("Unknown voice")
     if "cast" in project:
         project["cast"][character] = voice
@@ -31,7 +37,7 @@ def main():
     project={}
     path=None
     temp=tempfile.TemporaryDirectory()
-    groups=list(dict.fromkeys(v[1] for v in PRESETS.values()))
+    groups=list(dict.fromkeys(v[1] for v in OPTIONS.values()))
     def combo(row,label,var,values):
         ttk.Label(panel,text=label).grid(row=row,column=0,sticky="w")
         box=ttk.Combobox(panel,textvariable=var,values=values,state="readonly",width=32)
@@ -40,7 +46,7 @@ def main():
     groupbox=combo(0,"समूह",group,groups)
     voicebox=combo(1,"आवाज़",voice,[])
     def refresh(*args):
-        values=[v[0] for v in PRESETS.values() if v[1]==group.get()]
+        values=[v[0] for v in OPTIONS.values() if v[1]==group.get()]
         voicebox["values"]=values
         voice.set(values[0])
     groupbox.bind("<<ComboboxSelected>>",refresh)
@@ -49,11 +55,12 @@ def main():
     line.insert(0,SAMPLE)
     line.grid(row=2,columnspan=2,pady=8)
     def selected():
-        return next(k for k,v in PRESETS.items() if v[0]==voice.get())
+        return next(k for k,v in OPTIONS.items() if v[0]==voice.get())
     def preview():
         try:
             winsound.PlaySound(None,0)
-            pcm=samples(selected(),line.get())
+            key=selected()
+            pcm=(synthesize if key in MODELS else samples)(key,line.get())
             filename=Path(temp.name)/"preview.wav"
             with wave.open(str(filename),"wb") as f:
                 f.setparams((1,2,24000,0,"NONE","not compressed"))
